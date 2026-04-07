@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Scholar | Library Management</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app" class="app-container">
+        <!-- Landing View -->
+        <section id="view-landing" class="view active-view">
+            <div class="glass-card landing-card">
+                <h1>Nexus Scholar <span class="highlight">LMS</span></h1>
+                <p>Advanced knowledge management for the modern era.</p>
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="app.navigate('admin-login')">Login as Admin</button>
+                    <button class="btn btn-secondary" onclick="app.navigate('user-login')">Login as User</button>
+                    <button class="btn btn-outline" onclick="app.navigate('user-signup')">Create Account</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Login View -->
+        <section id="view-admin-login" class="view">
+            <div class="glass-card form-card">
+                <button class="btn-icon back-btn" onclick="app.navigate('landing')">&larr; Back</button>
+                <h2>Admin Access</h2>
+                <form id="form-admin-login" onsubmit="event.preventDefault(); auth.loginAdmin()">
+                    <div class="form-group">
+                        <label for="admin-username">Username</label>
+                        <input type="text" id="admin-username" required placeholder="admin">
+                    </div>
+                    <div class="form-group">
+                        <label for="admin-password">Password</label>
+                        <input type="password" id="admin-password" required placeholder="admin123">
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Authenticate</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- User Login View -->
+        <section id="view-user-login" class="view">
+            <div class="glass-card form-card">
+                <button class="btn-icon back-btn" onclick="app.navigate('landing')">&larr; Back</button>
+                <h2>User Login</h2>
+                <form id="form-user-login" onsubmit="event.preventDefault(); auth.loginUser()">
+                    <div class="form-group">
+                        <label for="user-email">Email Address</label>
+                        <input type="email" id="user-email" required placeholder="e.g. hello@nexus.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="user-password">Password</label>
+                        <input type="password" id="user-password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">Sign In</button>
+                    <p class="form-footer">New here? <a href="#" onclick="event.preventDefault(); app.navigate('user-signup')">Create an account</a></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- User Sign Up View -->
+        <section id="view-user-signup" class="view">
+            <div class="glass-card form-card">
+                <button class="btn-icon back-btn" onclick="app.navigate('user-login')">&larr; Back</button>
+                <h2>Create Account</h2>
+                <form id="form-user-signup" onsubmit="event.preventDefault(); auth.signupUser()">
+                    <div class="form-group">
+                        <label for="signup-name">Full Name</label>
+                        <input type="text" id="signup-name" required placeholder="John Doe">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-email">Email Address</label>
+                        <input type="email" id="signup-email" required placeholder="john@example.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="signup-password">Password</label>
+                        <input type="password" id="signup-password" required minlength="6" placeholder="Min. 6 characters">
+                    </div>
+                    <button type="submit" class="btn btn-secondary btn-block">Sign Up</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard View -->
+        <section id="view-admin-dashboard" class="view dashboard-view">
+            <nav class="glass-nav">
+                <div class="nav-brand">Nexus <span class="highlight">Admin</span></div>
+                <button class="btn btn-outline btn-sm" onclick="auth.logout()">Logout</button>
+            </nav>
+            <main class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="stat-card glass-card">
+                        <h3>Total Books</h3>
+                        <p id="admin-stat-total" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <h3>Borrowed</h3>
+                        <p id="admin-stat-borrowed" class="stat-value">0</p>
+                    </div>
+                    <div class="stat-card glass-card">
+                        <h3>Available</h3>
+                        <p id="admin-stat-available" class="stat-value">0</p>
+                    </div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <!-- Left Column: Add Book & Borrowed List -->
+                    <div class="col-left">
+                        <div class="glass-card action-card">
+                            <h3>Add New Book</h3>
+                            <form id="form-add-book" onsubmit="event.preventDefault(); app.addBook()">
+                                <div class="form-group">
+                                    <label>Title</label>
+                                    <input type="text" id="add-book-title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Author</label>
+                                    <input type="text" id="add-book-author" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="add-book-category" required style="width: 100%; padding: 0.75rem 1rem; background: rgba(0,0,0,0.2); border: 1px solid var(--card-border); border-radius: 8px; color: var(--text-muted); font-family: inherit; font-size: 1rem;">
+                                        <option value="" disabled selected>Select Category</option>
+                                        <option value="Programming" style="color: black;">Programming</option>
+                                        <option value="Fiction" style="color: black;">Fiction</option>
+                                        <option value="Science" style="color: black;">Science</option>
+                                        <option value="History" style="color: black;">History</option>
+                                        <option value="Other" style="color: black;">Other</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-sm btn-block">Add Book</button>
+                            </form>
+                        </div>
+                        
+                        <div class="glass-card list-card mt-4">
+                            <h3>Borrowed Books Tracker</h3>
+                            <div class="table-responsive" style="max-height: 350px; overflow-y: auto;">
+                                <table class="lms-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Book</th>
+                                            <th>User Info</th>
+                                            <th>Due Date</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="admin-borrowed-list">
+                                        <!-- Dynamic rows -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: All Books -->
+                    <div class="col-right">
+                        <div class="glass-card list-card full-height" style="min-height: 600px;">
+                            <div class="card-header">
+                                <h3>Library Catalog</h3>
+                                <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                                    <select id="admin-category-filter" class="search-input" onchange="app.filterAdminBooks()" style="color: var(--text-muted);">
+                                        <option value="" style="color: black;">All Categories</option>
+                                        <option value="Programming" style="color: black;">Programming</option>
+                                        <option value="Fiction" style="color: black;">Fiction</option>
+                                        <option value="Science" style="color: black;">Science</option>
+                                        <option value="History" style="color: black;">History</option>
+                                        <option value="Other" style="color: black;">Other</option>
+                                    </select>
+                                    <input type="text" id="admin-search" class="search-input" placeholder="Search books..." oninput="app.filterAdminBooks()">
+                                </div>
+                            </div>
+                            <div class="book-grid" id="admin-books-grid">
+                                <!-- Dynamic book cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+
+        <!-- User Dashboard View -->
+        <section id="view-user-dashboard" class="view dashboard-view">
+            <nav class="glass-nav">
+                <div class="nav-brand">Nexus <span class="highlight">Reader</span></div>
+                <div class="nav-controls" style="display:flex; align-items:center; gap: 1rem;">
+                    <span id="user-greeting" class="greeting" style="font-weight: 500;">Hello, User</span>
+                    <button class="btn btn-outline btn-sm" onclick="auth.logout()">Logout</button>
+                </div>
+            </nav>
+            <main class="dashboard-content">
+                <div class="user-stats-bar glass-card">
+                    <div class="stat-item">Borrow Limit: <span class="highlight bold">3 Books</span></div>
+                    <div class="stat-item">Currently Borrowed: <span id="user-stat-borrowed" class="highlight bold">0</span></div>
+                </div>
+
+                <div class="dashboard-columns">
+                    <!-- Left: My Borrowed Books -->
+                    <div class="col-left">
+                        <div class="glass-card list-card full-height" style="min-height: 500px;">
+                            <h3>My Bookshelf</h3>
+                            <hr style="border:none; border-bottom:1px solid rgba(255,255,255,0.1); margin: 1rem 0;">
+                            <div id="user-my-books" class="my-books-list">
+                                <!-- Dynamic rows -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Available Catalog -->
+                    <div class="col-right">
+                        <div class="glass-card list-card full-height" style="min-height: 500px;">
+                            <div class="card-header">
+                                <h3>Available Titles</h3>
+                                <input type="text" id="user-search" class="search-input" placeholder="Search library..." oninput="app.searchUserBooks(this.value)">
+                            </div>
+                            <div class="book-grid" id="user-books-grid">
+                                <!-- Dynamic book cards -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </section>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
